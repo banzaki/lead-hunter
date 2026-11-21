@@ -59,7 +59,7 @@ data/overture/venv/Scripts/python -m pip install overturemaps   # bin/ on Linux 
   five-point site check. `hunter/stats.py`: the greeting A/B verdict.
 - `hunter/schedule.py` and `hunter/plan.py`: the day plan. `hunter/store.py`: SQLite with additive
   migrations, an event history per lead, and the do-not-contact list.
-- **99 automated tests** cover parsing, scoring, scheduling, the queue of hunts, the API, the
+- **84 automated tests** cover parsing, scoring, scheduling, the queue of hunts, the API, the
   demo mode and the guards (refusing cross-site writes, refusing unknown cities).
 
 ## Choices worth noting
