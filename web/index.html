@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCTA · Caçador de Leads</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="diamond" aria-hidden="true"></span><strong>OCTA</strong><span class="sub">Caçador de Leads</span></div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<div class="banner" id="demoBanner" hidden>Demonstração · todos os negócios são fictícios · somente leitura</div>
+
+<div class="layout">
+  <aside class="side">
+    <form id="huntForm" class="card">
+      <h2>Nova caçada</h2>
+      <label>Cidade <span class="hint">(comece a digitar e escolha)</span>
+        <span class="ac"><input name="city" id="cityInput" required value="São Paulo, SP" autocomplete="off"
+          role="combobox" aria-expanded="false" aria-controls="cityList" aria-autocomplete="list">
+        <ul id="cityList" class="ac-list" role="listbox" hidden></ul></span></label>
+      <label>Bairros <span class="hint">(opcional; vários, separados por vírgula)</span>
+        <input name="neighborhoods" placeholder="ex.: Vila Mariana, Tatuapé" autocomplete="off"></label>
+      <label>Tipos de negócio <span class="hint">(marque um ou vários)</span></label>
+      <label class="check all"><input type="checkbox" id="allTypes"> Todos os tipos</label>
+      <div class="types" id="typeBox"></div>
+      <label>Fonte<select name="source" id="sourceSelect"></select></label>
+      <p class="hint" id="sourceHint"></p>
+      <label class="check"><input type="checkbox" name="check_sites" checked> Conferir o site e ler a página</label>
+      <button type="submit" class="btn primary" id="huntBtn">Caçar leads</button>
+      <p class="hint" id="huntMsg" role="status"></p>
+    </form>
+
+    <section class="card">
+      <h2>Caçadas</h2>
+      <button class="hunt-item" data-hunt="" id="allHunts"><span>Todos os leads</span></button>
+      <div id="huntList"></div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="leads" aria-selected="true">Leads</button>
+      <button role="tab" class="tab" data-tab="ops" aria-selected="false">Operação</button>
+      <button role="tab" class="tab" data-tab="plan" aria-selected="false">Plano do dia</button>
+      <button role="tab" class="tab" data-tab="back" aria-selected="false">Retornos <span class="badge" id="backBadge" hidden></span></button>
+      <button role="tab" class="tab" data-tab="dash" aria-selected="false">Painel</button>
+      <button role="tab" class="tab" data-tab="map" aria-selected="false">Mapa</button>
+    </nav>
+
+    <section id="tab-leads" class="tabpanel">
+      <div class="toolbar">
+        <div class="chips" id="tierChips">
+          <button class="chip on" data-tier="A">A</button>
+          <button class="chip on" data-tier="B">B</button>
+          <button class="chip" data-tier="C">C</button>
+          <button class="chip" data-tier="D">D</button>
+        </div>
+        <select id="statusFilter" aria-label="Filtrar por situação"><option value="">Todas as situações</option></select>
+        <input id="search" type="search" placeholder="Buscar nome, bairro, @" aria-label="Buscar">
+        <button class="btn ghost" id="enrichBtn" title="Lê a página pública de cada negócio para achar WhatsApp e Instagram">Enriquecer lista</button>
+        <a class="btn ghost" id="exportBtn" href="/api/export.csv">Exportar CSV</a>
+      </div>
+      <p class="count"><span id="leadCount"></span> <span id="enrichMsg" role="status"></span></p>
+      <div id="leadList" class="lead-list"></div>
+    </section>
+
+    <section id="tab-plan" class="tabpanel" hidden>
+      <form class="card agenda" id="agendaForm">
+        <h2>Agendar um dia de contatos</h2>
+        <div class="agenda-grid">
+          <label>Cidade<input name="city" id="agendaCity" value="São Paulo, SP" autocomplete="off"></label>
+          <label>Dia<input name="day" type="date" id="agendaDay" required></label>
+          <label>Das<input name="start" type="number" value="12" min="0" max="23"></label>
+          <label>às<input name="end" type="number" value="18" min="1" max="24"></label>
+          <label>Por hora<input name="per_hour" type="number" value="3" min="1" max="30"></label>
+        </div>
+        <label>Tipos de negócio <span class="hint">(os marcados na caçada, à esquerda)</span></label>
+        <div class="row"><button class="btn primary" type="submit" style="width:auto">Agendar o dia</button>
+          <button class="btn" type="button" id="agendaClear">Liberar o dia</button></div>
+        <p class="hint" id="agendaMsg" role="status"></p>
+        <div id="agendaDays" class="row"></div>
+      </form>
+      <div id="agendaOut"></div>
+      <h2 class="sub">Plano rápido, sem reservar</h2>
+      <div class="toolbar">
+        <label class="inline">Das <input type="number" id="planStart" value="12" min="0" max="23">h</label>
+        <label class="inline">às <input type="number" id="planEnd" value="18" min="1" max="24">h</label>
+        <label class="inline"><input type="number" id="planPer" value="3" min="1" max="10"> por hora</label>
+        <button class="btn primary" id="planBtn">Montar plano</button>
+      </div>
+      <p class="hint">Só entram leads ainda não contatados, com celular ou Instagram. O envio é sempre seu: o botão só abre o WhatsApp com o "oi" escrito.</p>
+      <div id="planOut"></div>
+    </section>
+
+    <section id="tab-ops" class="tabpanel" hidden>
+      <div id="opsOut"></div>
+    </section>
+
+    <section id="tab-back" class="tabpanel" hidden>
+      <p class="hint">Quem recebeu o "oi" há 3 dias ou mais e não respondeu ganha um único retorno. Quatro dias depois do retorno, sem resposta, a conversa se encerra. Depois disso, silêncio.</p>
+      <div id="backOut"></div>
+    </section>
+
+    <section id="tab-dash" class="tabpanel" hidden>
+      <div id="dashOut"></div>
+    </section>
+
+    <section id="tab-map" class="tabpanel" hidden>
+      <p class="hint">Os leads dos filtros da aba Leads, no mapa. Clique num ponto para abrir o lead.</p>
+      <div id="map" class="map"></div>
+    </section>
+  </main>
+</div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-bg" data-close></div>
+  <article class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <button class="x" data-close aria-label="Fechar">×</button>
+    <div id="drawerBody"></div>
+  </article>
+</div>
+
+<footer class="foot" id="attribution"></footer>
+<script src="app.js"></script>
+</body>
+</html>
