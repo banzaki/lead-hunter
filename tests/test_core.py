@@ -34,7 +34,7 @@ class Phones(unittest.TestCase):
         self.assertEqual(len(nums), 2)
 
     def test_wa_link_encodes_text(self):
-        url = phones.wa_link("11999990000", "Oi, tudo bem? É do Equipe Leão?")
+        url = phones.wa_link("11999990000", "Oi, tudo bem? É do Time Leão?")
         self.assertTrue(url.startswith("https://wa.me/5511999990000?text=Oi%2C"))
 
 
@@ -63,7 +63,7 @@ class Scoring(unittest.TestCase):
 
 class Messages(unittest.TestCase):
     def test_short_name(self):
-        self.assertEqual(messages.short_name("CT Equipe Leão"), "Equipe Leão")
+        self.assertEqual(messages.short_name("CT Time Leão"), "Time Leão")
         self.assertEqual(messages.short_name("Academia Fit"), "Academia Fit")
         self.assertEqual(messages.short_name("CT X"), "CT X")  # too short to strip
         self.assertEqual(messages.short_name("Studio Pimenta | Próteses Capilares"), "Studio Pimenta")
@@ -71,22 +71,22 @@ class Messages(unittest.TestCase):
 
     def test_article_follows_the_name(self):
         self.assertEqual(messages.article_for("Barbearia Don Santi's"), "da")
-        self.assertEqual(messages.article_for("Equipe Leão"), "do")
+        self.assertEqual(messages.article_for("Time Leão"), "do")
         self.assertEqual(messages.article_for("A Casa do Bob"), "da")
         self.assertEqual(messages.greeting("A Casa do Bob", "da", 0), "Oi, tudo bem? É da Casa do Bob?")
         self.assertEqual(messages.greeting("Barbearia Don Santi's", "da", 0), "Oi, tudo bem? É da Barbearia Don Santi's?")
 
     def test_greetings_rotate_and_never_pitch(self):
-        seen = {messages.greeting("Equipe Leão", "do", i) for i in range(4)}
+        seen = {messages.greeting("Time Leão", "do", i) for i in range(4)}
         self.assertEqual(len(seen), 4)
         for g in seen:
             self.assertNotIn("site", g.lower())
             self.assertNotIn("pequeno", g.lower())
 
     def test_time_of_day_follows_the_clock(self):
-        self.assertEqual(messages.greeting("Equipe Leão", "do", 3, hour=9), "Oi, bom dia! Tudo bem? É do Equipe Leão?")
-        self.assertEqual(messages.greeting("Equipe Leão", "do", 3, hour=15), "Oi, boa tarde! Tudo bem? É do Equipe Leão?")
-        self.assertEqual(messages.greeting("Equipe Leão", "do", 3, hour=20), "Oi, boa noite! Tudo bem? É do Equipe Leão?")
+        self.assertEqual(messages.greeting("Time Leão", "do", 3, hour=9), "Oi, bom dia! Tudo bem? É do Time Leão?")
+        self.assertEqual(messages.greeting("Time Leão", "do", 3, hour=15), "Oi, boa tarde! Tudo bem? É do Time Leão?")
+        self.assertEqual(messages.greeting("Time Leão", "do", 3, hour=20), "Oi, boa noite! Tudo bem? É do Time Leão?")
 
     def test_step2_rules(self):
         for i in range(4):
@@ -120,7 +120,7 @@ class OsmParsing(unittest.TestCase):
         self.assertIsNone(osm.to_lead({"type": "node", "id": 1, "tags": {}}, "SP"))
 
     def test_instagram_handle(self):
-        self.assertEqual(osm.instagram_handle("https://www.instagram.com/ct_equipe_leao/"), "@ct_equipe_leao")
+        self.assertEqual(osm.instagram_handle("https://www.instagram.com/ct_time_leao/"), "@ct_time_leao")
         self.assertEqual(osm.instagram_handle("@foo.bar"), "@foo.bar")
         self.assertEqual(osm.instagram_handle("https://www.instagram.com/reel/Cabc123/"), "")
         self.assertEqual(osm.instagram_handle("https://www.instagram.com/p/xyz/", "https://instagram.com/avanti.barber"),
@@ -173,9 +173,9 @@ class StoreAndPlan(unittest.TestCase):
 
 class Importer(unittest.TestCase):
     def test_row(self):
-        row = {"name": "CT Equipe Leão", "type": "fight (Muay Thai/BJJ)", "neighborhood": "Vila Exemplo",
+        row = {"name": "CT Time Leão", "type": "fight (Muay Thai/BJJ)", "neighborhood": "Vila Exemplo",
                "address": "Rua Exemplo, 100", "phone_whatsapp": "(11) 90000-1234",
-               "instagram": "@ct_equipe_leao", "website": "none found (no site)"}
+               "instagram": "@ct_time_leao", "website": "none found (no site)"}
         l = row_to_lead(row)
         self.assertEqual(l["mobile"], "11900001234")
         self.assertEqual(l["website"], "")
