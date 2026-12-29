@@ -1,7 +1,7 @@
 # Lead Hunter
 
 **Finds local businesses that need a website, ranks them, and plans the day's first contacts.**
-Built for OCTA, a small web studio in São Paulo, and used in real sales operations since November 2026.
+Built for OCTA, a small web studio in São Paulo, and used in real prospecting since November 2026.
 
 ![The lead list, scored A to D](docs/demo/1-leads.jpg)
 
